@@ -65,11 +65,20 @@ GameBrowser::GameBrowser(int token, const Path &path, BrowseFlags browseFlags, b
 	} else {
 		aliasDisplay_ = "ms:/";
 	}
+#if PPSSPP_PLATFORM(SWITCH)
+	// Switch: the browser stays inside GameBrowserRoot (default sdmc:/switch/ppsspp/GAME; "/" disables the lock).
+	if (path.Type() == PathType::NATIVE && g_Config.sGameBrowserRoot != "/") {
+		const Path root = g_Config.sGameBrowserRoot.empty() ? g_Config.internalDataDirectory / "GAME" : Path(g_Config.sGameBrowserRoot);
+		File::CreateFullPath(root);
+		path_.RestrictToRoot(root);
+	}
+#else
 	if (System_GetPropertyBool(SYSPROP_LIMITED_FILE_BROWSING) &&
 		(path.Type() == PathType::NATIVE || path.Type() == PathType::CONTENT_URI)) {
 		// Note: We don't restrict if the path is HTTPS, otherwise remote disc streaming breaks!
 		path_.RestrictToRoot(GetSysDirectory(DIRECTORY_MEMSTICK_ROOT));
 	}
+#endif
 	path_.SetPath(path);
 	Refresh();
 }

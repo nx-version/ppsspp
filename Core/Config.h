@@ -298,6 +298,8 @@ public:
 	int iScreenRotation;  // Screen rotation lock. Only supported on Android and possibly other mobile platforms.
 
 	std::string sReportHost;
+	// Switch only: the folder the game browser is locked to. Empty = <data dir>/GAME, "/" = no lock.
+	std::string sGameBrowserRoot;
 	std::vector<std::string> vPinnedPaths;
 	// Android: the content URIs that home screen shortcuts were most recently created for or launched with, newest
 	// first. Their file grants are never released (see ContentUri.manageUriGrants).

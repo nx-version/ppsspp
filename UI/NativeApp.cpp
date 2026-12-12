@@ -799,6 +799,9 @@ void NativeInit(int argc, const char *argv[], const CommandLineOptions &cmdLineO
 	g_Config.memStickDirectory = DarwinFileSystemServices::appropriateMemoryStickDirectoryToUse();
 #elif PPSSPP_PLATFORM(SWITCH)
 	g_Config.memStickDirectory = g_Config.internalDataDirectory / "config/ppsspp";
+	// The game browser is locked to this folder (see GameBrowser), so make sure it exists and starts there.
+	g_Config.defaultCurrentDirectory = g_Config.internalDataDirectory / "GAME";
+	File::CreateFullPath(g_Config.defaultCurrentDirectory);
 #elif PPSSPP_PLATFORM(WINDOWS)
 	// ...
 #else
